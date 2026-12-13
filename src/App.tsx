@@ -2,10 +2,12 @@ import { useEffect, useState } from 'react'
 import { CheckCircle2 } from 'lucide-react'
 import { Shell } from './components/Shell'
 import { TournamentList } from './pages/TournamentList'
+import { TournamentDetail } from './pages/TournamentDetail'
 import { SetupWizard, type SaveKind, type WizardMode } from './pages/setup/SetupWizard'
 import { sampleTournaments } from './data/tournaments'
 import { entrantUnit, entrants } from './lib/sports'
 import type { Draft, Tournament } from './lib/types'
+import type { Entry } from './lib/draw'
 
 // Tournaments saved or published in this session, with the full setup so "Manage" reopens it as it was.
 // Kept in memory only: a reload goes back to the sample data.
@@ -19,11 +21,12 @@ const toTournament = (d: Draft, id: string, status: Tournament['status'], entrie
     format: d.format, date: d.date, start: d.start, end: d.end,
     capacity: entrants(d), unit: entrantUnit(d),
     courts: d.courtIds.length, price: d.price ?? 0, regOpens: d.regOpens, regCloses: d.regCloses, image: d.image,
+    visibility: d.visibility,
   }
 }
 
 // Hash routing so the build works as a static preview and a reload keeps the modal open:
-// #tournaments, #new (create), #manage/<id> (edit), #again/<id> (run a past one again).
+// #tournaments, #view/<id> (detail page), #new (create), #manage/<id> (edit), #again/<id> (run a past one again).
 const readHash = () => location.hash.replace('#', '')
 
 export default function App() {
@@ -31,6 +34,8 @@ export default function App() {
   const [key, setKey] = useState(0) // fresh wizard state each time it opens
   const [saved, setSaved] = useState<Saved[]>([])
   const [toast, setToast] = useState('')
+  // Players a manager added by hand on a tournament's page (hidden tournaments), by tournament id.
+  const [added, setAdded] = useState<Record<string, Entry[]>>({})
   useEffect(() => {
     const on = () => { setHash(readHash()); setKey(k => k + 1) }
     addEventListener('hashchange', on)
@@ -69,7 +74,10 @@ export default function App() {
 
   return (
     <Shell>
-      <TournamentList tournaments={all} />
+      {route === 'view' && t
+        ? <TournamentDetail key={t.id} t={t} draft={saved.find(s => s.t.id === t.id)?.d} added={added[t.id] ?? []}
+            onAdd={e => setAdded(a => ({ ...a, [t.id]: [...(a[t.id] ?? []), e] }))} />
+        : <TournamentList tournaments={all.map(x => ({ ...x, entries: x.entries + (added[x.id]?.length ?? 0) }))} />}
       {mode && <SetupWizard key={key} mode={mode} onClose={close} onSave={save} />}
       {toast && (
         <div role="status" className="fixed bottom-6 left-1/2 z-[70] flex -translate-x-1/2 items-center gap-2 rounded-xl bg-ink px-4 py-3 text-[15px] text-white shadow-xl">

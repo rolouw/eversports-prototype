@@ -24,6 +24,8 @@ export type Tournament = {
   regCloses?: string
   /** Cover image (library path or data URL); none shows a sport icon on the list page. */
   image?: string | null
+  /** Hidden ('internal') tournaments are not bookable: the manager adds players by hand. */
+  visibility?: 'public' | 'internal'
 }
 
 /** Days before the tournament that registration opens and closes. `copied`: taken from the original
@@ -83,5 +85,5 @@ export type Draft = {
   onlinePayment: boolean
   minEntries: number
   autoCancel: boolean
-  visibility: 'public' | 'members' | 'internal'
+  visibility: 'public' | 'internal' // members-only entry is set with customer groups on the Players step
 }

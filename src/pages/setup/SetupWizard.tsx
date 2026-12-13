@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
-import { ArrowLeft, ArrowRight, Check, X } from 'lucide-react'
+import { ArrowLeft, ArrowRight, Check, Link2, X } from 'lucide-react'
+import { FacebookIcon, InstagramIcon } from '../../components/SocialIcons'
 import type { Draft, Tournament } from '../../lib/types'
 import { defaultDraft, draftFrom } from './defaults'
 import { Summary } from './Summary'
@@ -103,9 +104,9 @@ export function SetupWizard({ mode, onClose, onSave }: { mode: WizardMode; onClo
   const next = () => (i === 0 && phase.p === 'sport' ? setPhase({ p: 'start', move: 'next' }) : setI(i + 1))
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4 md:p-8" onMouseDown={e => { if (e.target === e.currentTarget) requestClose() }}>
+    <div className="modal-overlay-in fixed inset-0 z-50 flex items-center justify-center bg-ink/50 p-4 md:p-8" onMouseDown={e => { if (e.target === e.currentTarget) requestClose() }}>
       <div role="dialog" aria-modal="true" aria-labelledby="wizard-title"
-        className={`flex max-h-full w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ${done ? '' : 'h-full lg:max-h-[860px]'}`}>
+        className={`modal-in flex max-h-full w-full max-w-6xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl ${done ? '' : 'h-full lg:max-h-[860px]'}`}>
         {done ? (
           <div className="relative p-10 text-center md:p-16">
             <CloseButton onClose={onClose} />
@@ -114,6 +115,7 @@ export function SetupWizard({ mode, onClose, onSave }: { mode: WizardMode; onClo
             <p className="mt-2 text-ink-soft">
               {editing ? 'Registered players get an email about anything that changed.' : `Registration opens ${formatDate(d.regOpens)}. Courts are blocked in your calendar.`}
             </p>
+            {!editing && <Market />}
             <Button className="mt-6" onClick={onClose}>Back to tournaments</Button>
           </div>
         ) : (
@@ -189,6 +191,31 @@ export function SetupWizard({ mode, onClose, onSave }: { mode: WizardMode; onClo
         <ConfirmClose editing={editing} onKeep={() => setConfirming(false)} onDiscard={onClose} onSave={editing ? saveChanges : saveDraft} />
       )}
     </div>
+  )
+}
+
+// After publishing: share buttons. Not built in the prototype; each says what it would do.
+function Market() {
+  const [note, setNote] = useState('')
+  const share = [
+    { id: 'instagram', label: 'Instagram', icon: <InstagramIcon />, note: 'In the live product, this opens Instagram with a post ready to go: cover image, name, date and a sign-up link.' },
+    { id: 'facebook', label: 'Facebook', icon: <FacebookIcon />, note: 'In the live product, this opens Facebook with a post ready to go: cover image, name, date and a sign-up link.' },
+  ]
+  const copy = () => {
+    navigator.clipboard?.writeText(location.href.split('#')[0]).catch(() => {})
+    setNote('Link copied. In the live product, this is the sign-up page for players.')
+  }
+  const btn = 'inline-flex h-11 items-center gap-2 rounded-xl border border-line bg-white px-4 font-semibold text-ink hover:border-ink-faint'
+  return (
+    <section className="mx-auto mt-8 max-w-xl rounded-2xl bg-canvas p-6">
+      <h3 className="text-lg font-bold">Market this tournament</h3>
+      <p className="mt-1 text-sm text-ink-soft">Share it where your players are, so places fill up.</p>
+      <div className="mt-4 flex flex-wrap justify-center gap-2">
+        {share.map(s => <button key={s.id} type="button" onClick={() => setNote(s.note)} className={btn}>{s.icon}{s.label}</button>)}
+        <button type="button" onClick={copy} className={btn}><Link2 size={20} />Copy link</button>
+      </div>
+      {note && <p role="status" className="mt-3 text-sm text-ink-soft">{note}</p>}
+    </section>
   )
 }
 

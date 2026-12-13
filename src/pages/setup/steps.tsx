@@ -359,8 +359,18 @@ export function RegistrationStep({ d, set }: StepProps) {
         <Stepper value={d.minEntries} min={2} max={48} disabled={!d.autoCancel} onChange={v => set({ minEntries: v })} />
         <span className={d.autoCancel ? 'text-ink-soft' : 'text-ink-faint'}>{entrantUnit(d)} sign up</span>
       </div>
-      <Field label="Visibility"><Select value={d.visibility} onChange={e => set({ visibility: e.target.value as Draft['visibility'] })}>
-        <option value="public">Public: bookable in the app and widget</option><option value="members">Members only</option><option value="internal">Internal: hidden, add players yourself</option></Select></Field>
+      <fieldset>
+        <legend className="mb-2 text-sm font-semibold">Visibility</legend>
+        <div className="space-y-2">
+          {([['public', 'Public: bookable in the app and widget'], ['internal', 'Hidden: add players yourself']] as const).map(([v, label]) => (
+            <label key={v} className="flex w-fit cursor-pointer items-center gap-3 py-1">
+              <input type="radio" name="visibility" value={v} checked={d.visibility === v} onChange={() => set({ visibility: v })}
+                className="h-5 w-5 cursor-pointer accent-brand-600" />
+              {label}
+            </label>
+          ))}
+        </div>
+      </fieldset>
     </div>
   )
 }
@@ -384,6 +394,7 @@ export function ReviewStep({ d, set, go, editing, first = 0 }: StepProps & { go:
     ['Rules', !d.showRules ? 'Hidden from players' : d.rulesAuto ? `Standard ${f?.name ?? ''} rules, shown to players` : 'Your own rules, shown to players', 3],
     ['Who', `${d.levelMin} to ${d.levelMax}, ${d.gender}${d.customerGroups.length ? `, ${d.customerGroups.join(', ')}` : ''}`, 4],
     ['Registration', `${formatDate(d.regOpens)} to ${formatDate(d.regCloses)} · ${d.price != null ? `€${d.price}` : 'no fee set'}${d.memberPrice != null ? ` (members €${d.memberPrice})` : ''}`, 5],
+    ['Visibility', d.visibility === 'public' ? 'Public: bookable in the app and widget' : 'Hidden: you add players yourself', 5],
   ]
   return (
     <div>

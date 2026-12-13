@@ -24,6 +24,16 @@ const statusLabel: Record<TournamentStatus, [string, string]> = {
 // Every cell of a row shares the white background, so the row reads as one container.
 const cell = 'bg-white align-middle'
 
+// A published tournament with every place taken reads as Full, not Open.
+const status = (r: Tournament) =>
+  r.status === 'registration' && r.capacity > 0 && r.entries >= r.capacity ? ['Full', 'bg-brand-50 text-brand-700'] : statusLabel[r.status]
+
+// The tournament name's link stretches over the whole row (::after), so the row is one click target.
+// The same layer carries the hover shadow, which fades in rather than snapping on.
+const rowLink = 'text-base font-bold leading-snug outline-none after:absolute after:inset-0 after:rounded-2xl after:transition-shadow after:duration-300 after:ease-out '
+  + 'group-hover:text-brand-700 group-hover:after:shadow-[0_6px_20px_-4px_rgba(0,67,73,0.14),0_2px_6px_-2px_rgba(0,67,73,0.08)] '
+  + 'focus-visible:after:ring-2 focus-visible:after:ring-brand-500'
+
 
 // Task 1a: functional gateway page. Not scored for UI, but it is the way in, so it should invite.
 export function TournamentList({ tournaments }: { tournaments: Tournament[] }) {
@@ -74,14 +84,14 @@ export function TournamentList({ tournaments }: { tournaments: Tournament[] }) {
           </thead>
           <tbody>
             {rows.map(r => (
-              <tr key={r.id} className="group">
+              <tr key={r.id} className="group relative cursor-pointer">
                 <td className={`${cell} rounded-l-2xl py-3 pl-3 pr-0`}>
                   {r.image
                     ? <img src={r.image} alt="" className="aspect-[16/10] w-[108px] max-w-none rounded-xl object-cover" />
                     : <span className="grid aspect-[16/10] w-[108px] place-items-center rounded-xl bg-brand-50 text-brand-600"><SportIcon sport={r.sport} size={28} /></span>}
                 </td>
                 <td className={`${cell} px-4 py-3`}>
-                  <p className="text-base font-bold leading-snug">{r.name}</p>
+                  <a href={`#view/${r.id}`} className={rowLink}>{r.name}</a>
                   <p className="mt-0.5 flex items-center gap-1.5 text-sm text-ink-soft"><SportIcon sport={r.sport} size={15} /> {sportName(r.sport)}</p>
                 </td>
                 <td className={`${cell} whitespace-nowrap px-4 py-3`}>
@@ -90,11 +100,11 @@ export function TournamentList({ tournaments }: { tournaments: Tournament[] }) {
                 </td>
                 <td className={`${cell} whitespace-nowrap px-4 py-3`}>{r.format ? formats[r.format].name : <span className="text-ink-faint">Not set</span>}</td>
                 <td className={`${cell} whitespace-nowrap px-4 py-3 tabular-nums`}>{r.entries} / {r.capacity} {r.unit}</td>
-                <td className={`${cell} whitespace-nowrap px-4 py-3`}><span className={`rounded-full px-2.5 py-1 text-[13px] font-semibold ${statusLabel[r.status][1]}`}>{statusLabel[r.status][0]}</span></td>
+                <td className={`${cell} whitespace-nowrap px-4 py-3`}><span className={`rounded-full px-2.5 py-1 text-[13px] font-semibold ${status(r)[1]}`}>{status(r)[0]}</span></td>
                 <td className={`${cell} whitespace-nowrap rounded-r-2xl px-5 py-3 text-right`}>
                   {tab === 'past'
-                    ? <a href={`#again/${r.id}`} className="text-sm font-semibold text-brand-600 hover:text-brand-700">Run again</a>
-                    : <a href={`#manage/${r.id}`} className="text-sm font-semibold text-brand-600 hover:text-brand-700">Manage</a>}
+                    ? <a href={`#again/${r.id}`} className="relative z-10 text-sm font-semibold text-brand-600 hover:text-brand-700">Run again</a>
+                    : <a href={`#manage/${r.id}`} className="relative z-10 text-sm font-semibold text-brand-600 hover:text-brand-700">Manage</a>}
                 </td>
               </tr>
             ))}
