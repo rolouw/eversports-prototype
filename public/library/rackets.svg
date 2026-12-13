@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675">
+  <defs>
+    <g id="holes" fill="#004349">
+      <circle cx="-40" cy="-60" r="9"/><circle cx="0" cy="-60" r="9"/><circle cx="40" cy="-60" r="9"/>
+      <circle cx="-60" cy="-20" r="9"/><circle cx="-20" cy="-20" r="9"/><circle cx="20" cy="-20" r="9"/><circle cx="60" cy="-20" r="9"/>
+      <circle cx="-40" cy="20" r="9"/><circle cx="0" cy="20" r="9"/><circle cx="40" cy="20" r="9"/>
+      <circle cx="-20" cy="60" r="9"/><circle cx="20" cy="60" r="9"/>
+    </g>
+    <g id="racket">
+      <rect x="-22" y="110" width="44" height="200" rx="14"/>
+      <path d="M0 -150 C 110 -150 130 -60 120 20 C 110 90 60 140 0 140 C -60 140 -110 90 -120 20 C -130 -60 -110 -150 0 -150 Z"/>
+      <use href="#holes"/>
+    </g>
+  </defs>
+  <rect width="1200" height="675" fill="#004349"/>
+  <circle cx="160" cy="120" r="220" fill="#198073" opacity=".45"/>
+  <circle cx="1080" cy="600" r="260" fill="#198073" opacity=".45"/>
+  <use href="#racket" fill="#FF7A59" transform="translate(520 330) rotate(-28)"/>
+  <use href="#racket" fill="#6ED3C3" transform="translate(680 330) rotate(28)"/>
+  <circle cx="600" cy="140" r="34" fill="#E4F046"/>
+  <path d="M574 122 C 592 134 592 150 574 162" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/>
+</svg>

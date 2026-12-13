@@ -1,0 +1,42 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+html, body, #root { height: 100%; }
+body { @apply bg-canvas text-ink font-sans antialiased; }
+/* Keyboard focus ring for buttons and links. Form fields draw their own single outline (fieldFocus in ui.tsx). */
+:focus-visible:not(input, textarea, select) { outline: 2px solid theme('colors.brand.500'); outline-offset: 2px; }
+
+/* Hover and press states fade in instead of snapping: one short, shared transition for every
+   button, link and tab (outside Tailwind's layers, so it also applies where a component sets none). */
+:is(button, a, [role='tab'], summary) {
+  transition-property: color, background-color, border-color, outline-color, text-decoration-color, fill, stroke, box-shadow, opacity;
+  transition-duration: 180ms;
+  transition-timing-function: ease-out;
+}
+@media (prefers-reduced-motion: reduce) {
+  :is(button, a, [role='tab'], summary) { transition-duration: 1ms; }
+}
+
+/* Start step: the sport question slides out, "How do you want to start?" slides in (and back). */
+@keyframes step-in-next { from { opacity: 0; transform: translateX(32px); } to { opacity: 1; transform: none; } }
+@keyframes step-in-back { from { opacity: 0; transform: translateX(-32px); } to { opacity: 1; transform: none; } }
+/* Format step: cards and the chosen-format bar swap with a short fade; the fields below follow, slightly staggered. */
+@keyframes format-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@keyframes format-out { to { opacity: 0; transform: translateY(-4px); } }
+@media (prefers-reduced-motion: no-preference) {
+  .format-in { animation: format-in 240ms cubic-bezier(.2, .7, .3, 1) both; }
+  .format-in-2 { animation-delay: 60ms; }
+  .format-in-3 { animation-delay: 120ms; }
+  .format-out { animation: format-out 140ms ease-in both; }
+}
+@keyframes step-out { to { opacity: 0; transform: translateX(-32px); } }
+.anim-in-next { animation: step-in-next 280ms cubic-bezier(.2, .7, .3, 1) both; }
+.anim-in-back { animation: step-in-back 280ms cubic-bezier(.2, .7, .3, 1) both; }
+.anim-out { animation: step-out 200ms ease-in both; }
+@media (prefers-reduced-motion: reduce) {
+  .anim-in-next, .anim-in-back, .anim-out { animation-duration: 1ms; }
+}
+
+/* Time fields: typing stays native, the browser's own picker icon is replaced by TimePicker's. */
+.time-field::-webkit-calendar-picker-indicator { display: none; }

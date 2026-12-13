@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Tournament templates: which one to pick | Help Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Prototype help article. Styled with the prototype's brand tokens (see tailwind.config.js). -->
+  <style>
+    :root { --brand: #198073; --brand-dark: #004349; --brand-light: #e6f5f3; --ink: #141414; --ink-soft: #434343; --ink-faint: #727272; --line: #e0e0e0; --canvas: #f9fbfb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Figtree, system-ui, sans-serif; color: var(--ink); background: var(--canvas); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    header { background: #fff; box-shadow: 0 4px 24px rgba(0, 67, 73, 0.08); }
+    .bar { max-width: 760px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 12px; }
+    .logo { height: 24px; width: auto; display: block; }
+    .bar .divider { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+    .bar span { font-weight: 600; color: var(--brand-dark); }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; }
+    .crumbs { font-size: 14px; color: var(--ink-faint); margin-bottom: 12px; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+    .lead { font-size: 18px; color: var(--ink-soft); margin: 0 0 32px; }
+    article { background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 12px 0 var(--brand-light); }
+    h2 { font-size: 20px; margin: 32px 0 8px; }
+    h2:first-child { margin-top: 0; }
+    p, li { font-size: 16px; color: var(--ink-soft); }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin: 6px 0; }
+    b { color: var(--ink); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--ink-faint); font-weight: 600; }
+    td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .tip { background: var(--brand-light); border-radius: 12px; padding: 16px 20px; margin-top: 24px; }
+    .tip p { margin: 0; color: var(--brand-dark); }
+    .example { font-variant-numeric: tabular-nums; }
+      .cards { display: grid; gap: 12px; margin: 12px 0 8px; }
+    .card { border: 1px solid var(--line); border-radius: 12px; padding: 16px 20px; }
+    .card h3 { margin: 0 0 4px; font-size: 17px; }
+    .card .meta { font-size: 14px; color: var(--ink-faint); margin: 0 0 8px; }
+    .card p { margin: 4px 0; }
+    .sport { scroll-margin-top: 24px; }
+    .jump { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 24px; }
+    .jump a { font-size: 14px; font-weight: 600; color: var(--brand-dark); background: #fff; border: 1px solid var(--line); border-radius: 999px; padding: 4px 12px; text-decoration: none; }
+    .jump a:hover { border-color: var(--brand); }
+    h2.sport-title { font-size: 22px; margin-top: 40px; }
+  </style>
+</head>
+<body>
+  <header><div class="bar"><img class="logo" src="../brand/eversports-logo.png" alt="Eversports" /><i class="divider"></i><span>Help Center</span></div></header>
+  <main>
+    <div class="crumbs">Tournaments &rsaquo; Setting up</div>
+    <h1>Tournament templates</h1>
+    <p class="lead">What each template sets up for you, and how to pick the right one for your event.</p>
+    <nav class="jump" aria-label="Sports"><a href="#padel">Padel</a><a href="#tennis">Tennis</a><a href="#badminton">Badminton</a><a href="#squash">Squash</a></nav>
+
+    <article>
+      <h2>What a template does</h2>
+      <p>A template fills in the format, the number of players, the match length and a typical time slot. It is a starting point: you can change every value in the next steps, and the estimate on the right shows straight away if the event still fits your courts.</p>
+      <p>The main difference between templates is the <b>format</b>:</p>
+      <ul>
+        <li><b>Americano:</b> social. Partners and opponents rotate every round, and every player keeps their own score.</li>
+        <li><b>Mexicano:</b> like Americano, but each round pairs players by their current ranking, so games stay close.</li>
+        <li><b>Groups + knockout:</b> competitive. Everyone plays a few group matches, then the best go into a knockout bracket.</li>
+        <li><b>Knockout:</b> lose once and you are out. The fastest way to a winner.</li>
+      </ul>
+
+      <section class="sport" id="padel">
+      <h2 class="sport-title">Padel templates</h2>
+      <div class="cards">
+        <div class="card"><h3>Social Americano</h3><p class="meta">16 players · Americano · 24 points per match · 19:00 to 22:00</p><p><b>Best for:</b> a relaxed evening where people of mixed levels meet new partners.</p><p><b>How it runs:</b> 7 rounds. You get a new partner every round, and every player keeps their own points. The player with the most points wins.</p></div>
+        <div class="card"><h3>Mixed Mexicano</h3><p class="meta">16 players · Mexicano · 24 points per match · mixed pairs · 18:00 to 21:00</p><p><b>Best for:</b> mixed groups who want close, competitive games without a full-day commitment.</p><p><b>How it runs:</b> 6 rounds. After each round, players are paired by their standings, so similar levels meet. Each pair is one man and one woman.</p></div>
+        <div class="card"><h3>Club championship</h3><p class="meta">16 pairs · Groups + knockout · 1 set per match · 09:00 to 18:00</p><p><b>Best for:</b> your yearly or seasonal title, with a clear winning pair.</p><p><b>How it runs:</b> Groups of 4 pairs play each other, the top 2 of each group go through, then knockout rounds to a final.</p></div>
+      </div>
+      <table>
+        <thead><tr><th>Template</th><th>Feel</th><th>Partners</th><th>Time</th></tr></thead>
+        <tbody>
+          <tr><td>Social Americano</td><td>Social</td><td>Change every round</td><td>3 hours</td></tr>
+          <tr><td>Mixed Mexicano</td><td>Social, but close games</td><td>Change every round, by ranking</td><td>3 hours</td></tr>
+          <tr><td>Club championship</td><td>Competitive</td><td>Fixed pairs</td><td>Full day</td></tr>
+        </tbody>
+      </table>
+      </section>
+
+      <section class="sport" id="tennis">
+      <h2 class="sport-title">Tennis templates</h2>
+      <div class="cards">
+        <div class="card"><h3>Singles championship</h3><p class="meta">16 players · Groups + knockout · 1 set per match · 09:00 to 19:00</p><p><b>Best for:</b> a club title with guaranteed group matches for everyone.</p><p><b>How it runs:</b> Groups of 4, the top 2 of each group go through, then knockout rounds to a final.</p></div>
+        <div class="card"><h3>Doubles Americano</h3><p class="meta">12 players · Americano · 21 points per match · 19:00 to 22:00</p><p><b>Best for:</b> a social doubles evening. 12 players fill 3 courts exactly, so nobody sits out.</p><p><b>How it runs:</b> 6 rounds with a new partner every round. Every player keeps their own points.</p></div>
+        <div class="card"><h3>Weekend cup</h3><p class="meta">16 players · Knockout · pro sets · 09:00 to 16:00</p><p><b>Best for:</b> a quick competitive day with a clear winner.</p><p><b>How it runs:</b> Single knockout: lose once and you are out. Pro sets keep each match short.</p></div>
+      </div>
+      </section>
+
+      <section class="sport" id="badminton">
+      <h2 class="sport-title">Badminton templates</h2>
+      <div class="cards">
+        <div class="card"><h3>Club championship</h3><p class="meta">16 players · Groups + knockout · best of 3 games to 21 · 09:00 to 16:00</p><p><b>Best for:</b> a singles club title.</p><p><b>How it runs:</b> Groups of 4, the top 2 of each group go through, then knockout rounds to a final.</p></div>
+        <div class="card"><h3>Doubles Americano</h3><p class="meta">16 players · Americano · 21 points per match · 19:00 to 21:00</p><p><b>Best for:</b> a short social doubles evening.</p><p><b>How it runs:</b> 7 rounds with a new partner every round. Every player keeps their own points.</p></div>
+      </div>
+      </section>
+
+      <section class="sport" id="squash">
+      <h2 class="sport-title">Squash templates</h2>
+      <div class="cards">
+        <div class="card"><h3>Club championship</h3><p class="meta">16 players · Groups + knockout · best of 5 games to 11 · 09:00 to 18:00</p><p><b>Best for:</b> your club title, with group matches for everyone.</p><p><b>How it runs:</b> Groups of 4, the top 2 of each group go through, then knockout rounds to a final.</p></div>
+        <div class="card"><h3>Knockout night</h3><p class="meta">16 players · Knockout · best of 3 games to 11 · 18:00 to 21:30</p><p><b>Best for:</b> a fast evening event with a winner the same night.</p><p><b>How it runs:</b> Single knockout: lose once and you are out.</p></div>
+      </div>
+      </section>
+
+      <div class="tip">
+        <p><b>Not sure?</b> Pick an Americano for a social event and a championship for a competitive one. You can still change the format on the Format step.</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>

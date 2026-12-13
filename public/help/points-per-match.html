@@ -1,0 +1,92 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Points per match: how Americano and Mexicano scoring works | Help Center</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <!-- Prototype help article. Styled with the prototype's brand tokens (see tailwind.config.js). -->
+  <style>
+    :root { --brand: #198073; --brand-dark: #004349; --brand-light: #e6f5f3; --ink: #141414; --ink-soft: #434343; --ink-faint: #727272; --line: #e0e0e0; --canvas: #f9fbfb; }
+    * { box-sizing: border-box; }
+    body { margin: 0; font-family: Figtree, system-ui, sans-serif; color: var(--ink); background: var(--canvas); line-height: 1.6; -webkit-font-smoothing: antialiased; }
+    header { background: #fff; box-shadow: 0 4px 24px rgba(0, 67, 73, 0.08); }
+    .bar { max-width: 760px; margin: 0 auto; padding: 0 24px; height: 64px; display: flex; align-items: center; gap: 12px; }
+    .logo { height: 24px; width: auto; display: block; }
+    .bar .divider { width: 1px; height: 24px; background: var(--line); margin: 0 4px; }
+    .bar span { font-weight: 600; color: var(--brand-dark); }
+    main { max-width: 760px; margin: 0 auto; padding: 32px 24px 64px; }
+    .crumbs { font-size: 14px; color: var(--ink-faint); margin-bottom: 12px; }
+    h1 { font-size: 32px; line-height: 1.2; margin: 0 0 8px; }
+    .lead { font-size: 18px; color: var(--ink-soft); margin: 0 0 32px; }
+    article { background: #fff; border-radius: 16px; padding: 32px; box-shadow: 0 4px 12px 0 var(--brand-light); }
+    h2 { font-size: 20px; margin: 32px 0 8px; }
+    h2:first-child { margin-top: 0; }
+    p, li { font-size: 16px; color: var(--ink-soft); }
+    ul { padding-left: 20px; margin: 8px 0; }
+    li { margin: 6px 0; }
+    b { color: var(--ink); }
+    table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 15px; }
+    th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); vertical-align: top; }
+    th { font-size: 13px; color: var(--ink-faint); font-weight: 600; }
+    td:first-child { font-weight: 700; color: var(--ink); white-space: nowrap; }
+    .tip { background: var(--brand-light); border-radius: 12px; padding: 16px 20px; margin-top: 24px; }
+    .tip p { margin: 0; color: var(--brand-dark); }
+    .example { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body>
+  <header><div class="bar"><img class="logo" src="../brand/eversports-logo.png" alt="Eversports" /><i class="divider"></i><span>Help Center</span></div></header>
+  <main>
+    <div class="crumbs">Tournaments &rsaquo; Formats</div>
+    <h1>Points per match</h1>
+    <p class="lead">How long each match lasts in Americano and Mexicano, and which total to pick.</p>
+
+    <article>
+      <h2>What it means</h2>
+      <p>In Americano and Mexicano, every match is played to a fixed total of points. The number you choose, for example 24, is that total. It sets how long each match lasts.</p>
+
+      <h2>How a match works</h2>
+      <ul>
+        <li>Normal scoring (15, 30, 40, games and sets) is not used. <b>Every rally is worth 1 point.</b></li>
+        <li><b>The two teams' scores add up to the total.</b> In a 24-point match the score could end 15 to 9, or 12 to 12. The match ends when the total is reached, not when one team "wins".</li>
+        <li><b>Serve rotates</b> so all four players serve equally. In a 24-point match, that is 6 serves each.</li>
+        <li><b>Each player keeps their team's score</b> and adds it to their own running total. Win 15 to 9 and you and your partner each get 15, each opponent gets 9. The leaderboard ranks players by these totals.</li>
+      </ul>
+
+      <h2>Why a fixed total</h2>
+      <ul>
+        <li><b>Matches take about the same time,</b> so all courts finish together and the next round can start straight away.</li>
+        <li><b>It is fair to compare.</b> Everyone has the same number of points on offer each round.</li>
+        <li><b>Nobody leaves empty-handed.</b> Even a losing match earns points, which keeps the event social.</li>
+      </ul>
+
+      <h2>Which total to pick</h2>
+      <p>Times are for padel, including a 3-minute changeover between rounds.</p>
+      <table class="example">
+        <thead><tr><th>Points</th><th>Match length</th><th>Good to know</th></tr></thead>
+        <tbody>
+          <tr><td>16</td><td>about 13 min</td><td>Short matches, so more rounds fit in the evening.</td></tr>
+          <tr><td>21</td><td>about 16 min</td><td>An odd total, so a match cannot end in a draw. Serves do not split evenly across 4 players.</td></tr>
+          <tr><td>24</td><td>about 17 min</td><td>The usual choice. Serves split evenly, 6 each.</td></tr>
+          <tr><td>32</td><td>about 22 min</td><td>Long matches, so fewer rounds fit.</td></tr>
+        </tbody>
+      </table>
+      <p>For badminton, rallies are quicker, so the options are 21, 31 and 42 points.</p>
+
+      <h2>Americano or Mexicano?</h2>
+      <p>The scoring is the same. Only the pairing differs.</p>
+      <ul>
+        <li><b>Americano:</b> partners and opponents rotate on a schedule set in advance.</li>
+        <li><b>Mexicano:</b> each round's pairings come from the current standings, usually 1st and 3rd against 2nd and 4th on a court. Players of a similar level end up meeting.</li>
+      </ul>
+
+      <div class="tip">
+        <p><b>Tip:</b> while you set up the tournament, the estimate on the right shows when the event will end. Change the points per match and watch the end time move until it fits your court slot.</p>
+      </div>
+    </article>
+  </main>
+</body>
+</html>
