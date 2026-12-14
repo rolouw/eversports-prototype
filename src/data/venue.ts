@@ -41,10 +41,10 @@ export const venue = {
   levels: ['Beginner', 'Intermediate', 'Advanced', 'Pro'],
   /** Existing calendar bookings, used to show court conflicts during setup. */
   bookings: [
-    { courtId: 'c2', date: '2027-01-16', start: '11:00', end: '12:00', label: 'Private lesson' },
-    { courtId: 'c4', date: '2027-01-16', start: '09:00', end: '10:30', label: 'Recurring booking' },
-    { courtId: 't1', date: '2027-01-16', start: '10:00', end: '11:00', label: 'Coaching session' },
-    { courtId: 's2', date: '2027-01-16', start: '09:00', end: '10:00', label: 'League match' },
-    { courtId: 'b1', date: '2027-01-16', start: '12:00', end: '14:00', label: 'School group' },
+    { courtId: 'c2', date: '2027-01-23', start: '11:00', end: '12:00', label: 'Private lesson' },
+    { courtId: 'c4', date: '2027-01-23', start: '09:00', end: '10:30', label: 'Recurring booking' },
+    { courtId: 't1', date: '2027-01-23', start: '10:00', end: '11:00', label: 'Coaching session' },
+    { courtId: 's2', date: '2027-01-23', start: '09:00', end: '10:00', label: 'League match' },
+    { courtId: 'b1', date: '2027-01-23', start: '12:00', end: '14:00', label: 'School group' },
   ] as Booking[],
 }

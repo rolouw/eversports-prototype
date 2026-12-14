@@ -16,7 +16,7 @@ export const defaultDraft: Draft = {
   rules: '',
   rulesAuto: true,
   image: null,
-  date: '2027-01-16',
+  date: '2027-01-23',
   start: '09:00',
   end: '13:00',
   format: 'americano',
@@ -33,8 +33,8 @@ export const defaultDraft: Draft = {
   customerGroups: [],
   waitlist: true,
   courtIds: venue.courts.filter(c => c.sport === 'padel').map(c => c.id), // replaced when a sport is picked
-  regOpens: '2026-12-15',
-  regCloses: '2027-01-14',
+  regOpens: '2026-12-22',
+  regCloses: '2027-01-21',
   regLead: { opens: 32, closes: 2 }, // matches the three dates above
   price: 20,
   memberPrice: 15,

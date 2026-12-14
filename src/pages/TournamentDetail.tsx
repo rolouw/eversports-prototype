@@ -1,5 +1,6 @@
-import { useEffect, useMemo, useState, type ReactNode } from 'react'
-import { ArrowLeft, EyeOff, Pencil, Shuffle, UserPlus, Users, X } from 'lucide-react'
+import { useEffect, useMemo, useRef, useState, type ReactNode } from 'react'
+import { ArrowLeft, EyeOff, History, Link2, Pencil, Share2, Shuffle, UserPlus, Users, X } from 'lucide-react'
+import { FacebookIcon, InstagramIcon } from '../components/SocialIcons'
 import type { Draft, Tournament } from '../lib/types'
 import { formats } from '../lib/formats'
 import { sportName } from '../lib/sports'
@@ -24,6 +25,7 @@ export function TournamentDetail({ t, draft, added, onAdd }: { t: Tournament; dr
   const waitlist = generated.waitlist
   const count = entries.length
   const hidden = t.visibility === 'internal'
+  const past = t.status === 'finished' || t.status === 'cancelled'
   // Hidden ones are filled by hand: the manager adds players while there is room and it has not started.
   const canAdd = hidden && t.status === 'registration' && count < t.capacity
   const d = useMemo(() => draw(t, entries, shuffleNo, draft?.groupSize, draft?.advancePerGroup), [t, entries, shuffleNo, draft])
@@ -71,9 +73,18 @@ export function TournamentDetail({ t, draft, added, onAdd }: { t: Tournament; dr
             {t.start && t.end && <> · {t.start} to {t.end}</>}
           </p>
         </div>
-        <a href={`#manage/${t.id}`} className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-white px-4 text-[15px] font-semibold hover:bg-canvas">
-          <Pencil size={16} /> Edit setup
-        </a>
+        <div className="flex gap-2">
+          {/* Only something players can sign up for is worth sharing: not drafts, hidden or past ones. */}
+          {!hidden && (t.status === 'registration' || t.status === 'ongoing') && <ShareMenu />}
+          {/* Past ones are not edited: they are run again, which opens the setup with everything copied. */}
+          {past
+            ? <a href={`#again/${t.id}`} className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-white px-4 text-[15px] font-semibold hover:bg-canvas">
+                <History size={16} /> Run again
+              </a>
+            : <a href={`#manage/${t.id}`} className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-white px-4 text-[15px] font-semibold hover:bg-canvas">
+                <Pencil size={16} /> Edit setup
+              </a>}
+        </div>
       </header>
 
       <div className="mt-4 grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
@@ -162,6 +173,54 @@ function AddPlayer({ t, taken, onClose, onAdd }: { t: Tournament; taken: string[
           <Button type="submit" disabled={!ready}>Add {pairs ? 'pair' : 'player'}</Button>
         </div>
       </form>
+    </div>
+  )
+}
+
+// Share menu: Instagram, Facebook, copy link. Not built in the prototype; each option says what it would do.
+function ShareMenu() {
+  const [open, setOpen] = useState(false)
+  const [note, setNote] = useState('')
+  const box = useRef<HTMLDivElement>(null)
+  useEffect(() => {
+    if (!open) return
+    const onDown = (e: MouseEvent) => { if (!box.current?.contains(e.target as Node)) setOpen(false) }
+    const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setOpen(false) }
+    addEventListener('mousedown', onDown); addEventListener('keydown', onKey)
+    return () => { removeEventListener('mousedown', onDown); removeEventListener('keydown', onKey) }
+  }, [open])
+  useEffect(() => {
+    if (!note) return
+    const id = setTimeout(() => setNote(''), 3500)
+    return () => clearTimeout(id)
+  }, [note])
+  const post = (where: string) => `In the live product, this opens ${where} with a post ready to go: cover image, name, date and a sign-up link.`
+  const pick = (msg: string) => { setNote(msg); setOpen(false) }
+  const options = [
+    { label: 'Instagram', icon: <InstagramIcon size={18} />, run: () => pick(post('Instagram')) },
+    { label: 'Facebook', icon: <FacebookIcon size={18} />, run: () => pick(post('Facebook')) },
+    { label: 'Copy link', icon: <Link2 size={18} />, run: () => {
+      navigator.clipboard?.writeText(location.href.split('#')[0]).catch(() => {})
+      pick('Link copied. In the live product, this is the sign-up page for players.')
+    } },
+  ]
+  return (
+    <div ref={box} className="relative">
+      <button type="button" aria-haspopup="menu" aria-expanded={open} onClick={() => setOpen(o => !o)}
+        className="inline-flex h-11 items-center gap-2 rounded-lg border border-line bg-white px-4 text-[15px] font-semibold hover:bg-canvas">
+        <Share2 size={16} /> Share
+      </button>
+      {open && (
+        <div role="menu" className="format-in absolute right-0 top-full z-20 mt-2 w-56 rounded-xl border border-line bg-white p-1.5 shadow-[0_8px_24px_-6px_rgba(0,67,73,0.18)]">
+          {options.map(o => (
+            <button key={o.label} type="button" role="menuitem" onClick={o.run}
+              className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-[15px] font-medium hover:bg-canvas">
+              {o.icon}{o.label}
+            </button>
+          ))}
+        </div>
+      )}
+      {note && <div role="status" className="fixed bottom-6 left-1/2 z-[70] -translate-x-1/2 rounded-xl bg-ink px-4 py-3 text-[15px] text-white shadow-xl">{note}</div>}
     </div>
   )
 }
